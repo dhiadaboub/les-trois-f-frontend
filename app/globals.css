@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@300;400;500;600;700&family=Great+Vibes&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────────────────── */
+:root {
+  --color-cream: #FAF5EC;
+  --color-cream-light: #FDFAF5;
+  --color-gold: #B8860B;
+  --color-gold-light: #E2BB5C;
+  --color-gold-bright: #D4A017;
+  --color-champagne: #F7E7CE;
+  --color-mink: #8B7355;
+  --color-blush: #E8C5B0;
+  --color-pearl: #F8F6F0;
+  --color-text: #2C1810;
+  --color-text-muted: #7A6558;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', system-ui, sans-serif;
+  --font-script: 'Great Vibes', cursive;
+}
+
+/* ─── Base Styles ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream-light);
+  color: var(--color-text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ─── Typography ────────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-script { font-family: var(--font-script); }
+.font-body { font-family: var(--font-body); }
+
+/* ─── Scrollbar Styling ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-thumb { background: var(--color-gold-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+
+/* ─── Selection ─────────────────────────────────────────────── */
+::selection {
+  background-color: rgba(226, 187, 92, 0.3);
+  color: var(--color-text);
+}
+
+/* ─── Gold Divider ──────────────────────────────────────────── */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-light), transparent);
+}
+
+/* ─── Luxury Button Styles ──────────────────────────────────── */
+.btn-gold {
+  background: linear-gradient(135deg, #E2BB5C 0%, #B8860B 50%, #E2BB5C 100%);
+  background-size: 200% auto;
+  color: white;
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  padding: 0.875rem 2rem;
+  border-radius: 0;
+  transition: all 0.4s ease;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold:hover {
+  background-position: right center;
+  box-shadow: 0 4px 20px rgba(180, 134, 11, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active { transform: translateY(0); }
+
+.btn-outline-gold {
+  background: transparent;
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold-light);
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  padding: 0.875rem 2rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-outline-gold:hover {
+  background: var(--color-gold);
+  color: white;
+  border-color: var(--color-gold);
+}
+
+/* ─── Card Hover Effect ──────────────────────────────────────── */
+.luxury-card {
+  background: white;
+  border: 1px solid rgba(226, 187, 92, 0.15);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(226,187,92,0.05) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.luxury-card:hover::before { opacity: 1; }
+
+.luxury-card:hover {
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1), 0 0 0 1px rgba(226,187,92,0.2);
+  transform: translateY(-4px);
+}
+
+/* ─── Gold Text ──────────────────────────────────────────────── */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #E2BB5C, #B8860B, #E2BB5C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Shimmer Loading ────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-cream) 25%,
+    var(--color-champagne) 50%,
+    var(--color-cream) 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* ─── Image Hover Zoom ───────────────────────────────────────── */
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.img-zoom:hover img {
+  transform: scale(1.08);
+}
+
+/* ─── Section Titles ─────────────────────────────────────────── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.section-subtitle {
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-gold);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* ─── Form Inputs ────────────────────────────────────────────── */
+.luxury-input {
+  background: white;
+  border: 1px solid rgba(139, 115, 85, 0.25);
+  border-radius: 0;
+  padding: 0.875rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  outline: none;
+}
+
+.luxury-input:focus {
+  border-color: var(--color-gold-light);
+  box-shadow: 0 0 0 3px rgba(226, 187, 92, 0.1);
+}
+
+.luxury-input::placeholder { color: var(--color-text-muted); opacity: 0.7; }
+
+/* ─── Quantity Selector ──────────────────────────────────────── */
+.quantity-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(139, 115, 85, 0.3);
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.quantity-btn:hover {
+  background: var(--color-gold-light);
+  color: white;
+  border-color: var(--color-gold-light);
+}
+
+/* ─── Toast Styles ───────────────────────────────────────────── */
+.toast-luxury {
+  font-family: var(--font-body) !important;
+  font-size: 0.875rem !important;
+  border-radius: 0 !important;
+}
+
+/* ─── Overlay ────────────────────────────────────────────────── */
+.overlay-dark {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 40;
+}
+
+/* ─── Badge ──────────────────────────────────────────────────── */
+.badge-gold {
+  background: linear-gradient(135deg, #E2BB5C, #B8860B);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+}
+
+.badge-new {
+  background: #2C1810;
+  color: #E2BB5C;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+}
+
+/* ─── No-scrollbar ───────────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Responsive utilities ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .section-title { font-size: 1.75rem; }
+  .btn-gold, .btn-outline-gold { padding: 0.75rem 1.5rem; font-size: 0.75rem; }
+}
